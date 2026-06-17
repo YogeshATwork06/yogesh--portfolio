@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yogeshwaran MJ | Dynamic Portfolio</title>
+    <!-- We use Tailwind CSS for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 font-sans text-gray-900">
+
+    <!-- 1. Header Section -->
+    <header class="bg-indigo-700 text-white py-16 text-center shadow-lg">
+        <h1 id="user-name" class="text-5xl font-extrabold mb-2"></h1>
+        <p id="user-title" class="text-xl opacity-90"></p>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6">
+        <!-- 2. About Section -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-indigo-700 mb-4 border-b-2 border-indigo-200 inline-block">👤 About Me</h2>
+            <p id="about-text" class="text-lg text-gray-700 leading-relaxed"></p>
+        </section>
+
+        <!-- 3. Projects Section (Populated by JavaScript) -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-indigo-700 mb-6 border-b-2 border-indigo-200 inline-block">🚀 Featured Projects</h2>
+            <div id="project-container" class="grid gap-6">
+                <!-- JavaScript will "inject" projects here -->
+            </div>
+        </section>
+
+        <!-- 4. Contact Section -->
+        <section class="bg-indigo-50 p-8 rounded-2xl text-center">
+            <h2 class="text-2xl font-bold mb-4">Let's Connect</h2>
+            <div id="contact-info" class="space-x-4">
+                <!-- JavaScript will inject contact links here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- THE JAVASCRIPT "BRAIN" -->
+    <script>
+        // DATA: This is where your portfolio info lives
+        const portfolioData = {
+            name: "Yogeshwaran M J",
+            title: "Aspiring Business Analyst | Data Science Enthusiast",
+            about: "I am a motivated professional transitioning into the world of Data. My goal is to bridge the gap between business problems and technical solutions.",
+            projects: [
+                {
+                    title: "Fabric Demand Analysis",
+                    tool: "Microsoft Excel",
+                    description: "Analyzed 1,000 sales records to recommend stocking 2x more Cotton for summer.",
+                    result: "Avoided stockouts for local suppliers."
+                },
+                {
+                    title: "E-commerce Inventory Database",
+                    tool: "SQL",
+                    description: "Designed a database schema for products and categories.",
+                    result: "Improved data loading speed by 50%."
+                },
+                {
+                    title: "Interactive Sales Dashboard",
+                    tool: "Power BI",
+                    description: "Built a visual map showing city-wise sales and price filters.",
+                    result: "Replaced 10 manual reports with 1 dashboard."
+                }
+            ],
+            contact: {
+                email: "babuyogi482@gmail.com",
+                linkedin: "https://www.linkedin.com/in/yogeshwaran-m-j-6b3758374"
+            }
+        };
+
+        // LOGIC: These commands tell the browser to put the data on the screen
+        
+        // Fill Header & About
+        document.getElementById('user-name').innerText = portfolioData.name;
+        document.getElementById('user-title').innerText = portfolioData.title;
+        document.getElementById('about-text').innerText = portfolioData.about;
+
+        // Fill Projects (This is a loop)
+        const projectList = document.getElementById('project-container');
+        
+        portfolioData.projects.forEach(project => {
+            const projectCard = `
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-indigo-500 hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold text-indigo-600">${project.title}</h3>
+                    <p class="text-sm font-semibold text-gray-500 mb-2">Tool: ${project.tool}</p>
+                    <p class="text-gray-700 mb-2">${project.description}</p>
+                    <p class="text-sm italic text-green-600 font-medium">Result: ${project.result}</p>
+                </div>
+            `;
+            projectList.innerHTML += projectCard;
+        });
+
+        // Fill Contact
+        const contactArea = document.getElementById('contact-info');
+        contactArea.innerHTML = `
+            <a href="mailto:${portfolioData.contact.email}" class="text-indigo-600 font-bold hover:underline">Email Me</a>
+            <a href="${portfolioData.contact.linkedin}" target="_blank" class="text-indigo-600 font-bold hover:underline">LinkedIn</a>
+        `;
+    </script>
+</body>
+</html>
